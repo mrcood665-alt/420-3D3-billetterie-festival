@@ -168,8 +168,9 @@ def reserver_post():
 
     # Créer le billet via votre Fabrique et enregistrer
     billet = get_billet(type_billet, cible)      # votre fabrique
+    
     Registre().ajouter(nom_client, billet)       # votre registre
-
+    billet.reserver()  # Décrémente le nombre de places disponibles
     cible_label = cible_nom if type_billet != "festival" else "Festival complet"
     return redirect(url_for("confirmation",
                             nom=nom_client,

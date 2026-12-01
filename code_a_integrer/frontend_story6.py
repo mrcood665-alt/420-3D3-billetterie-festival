@@ -49,6 +49,7 @@ def reserver_post():
 
     # Fabrique + enregistrement atomique
     billet      = get_billet(type_billet, cible)
+    billet.reserver()  # Décrémente le nombre de places disponibles
     Registre().ajouter(nom_client, billet)
 
     return redirect(url_for("traitement",
